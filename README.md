@@ -1,6 +1,20 @@
 # BugReplay
 
-BugReplay is a self-hostable debugging project. Trigger three synthetic failures in a React playground, inspect browser evidence and optionally save individual events to a local MongoDB database.
+BugReplay is a self-hostable debugging project. Trigger synthetic failures in a React playground, inspect browser evidence and explore individual events in a private project dashboard.
+
+## Try the dashboard
+
+Install dependencies with `npm ci` using Node.js 22.12 or later. Start MongoDB and copy the environment template as described under [local ingestion](#optional-local-ingestion). If you only need the dashboard, only `MONGODB_URI` is required in the root `.env`.
+
+1. Run `npm run api` from the repository root. Wait for the API to listen on port 4100.
+2. Run `npm run dashboard` in another terminal and open [the dashboard](http://127.0.0.1:5180).
+3. Choose **Create an account**. Use a test email address and a unique password of 12–128 characters. Email delivery and verification are outside this milestone.
+4. Create a project, then click **Send test event**. This stores one synthetic example through the public ingestion endpoint. Expand its row to inspect the stack.
+5. To connect the playground, copy the project's key from **Settings** into `VITE_BUGREPLAY_KEY` in the root `.env`. Restart `npm run dev`, trigger an error and click **Send to local API**. Use **Refresh** on the dashboard.
+
+The original Phase 2 key and project ID write to an unowned collection of events. Those events stay separate because the server has no evidence of who owns them. Dashboard project keys start with `br_public_prj_` and use the project stored in MongoDB. Rotating a key in Settings invalidates the previous key for new requests. Update your demo configuration afterward.
+
+See [Phase 3 design notes](docs/PHASE_3.md) for authentication, API boundaries, filters and trade-offs.
 
 ## Run locally
 
@@ -36,13 +50,14 @@ npm run build
 
 Vitest uses EventTarget to test SDK listeners. Supertest checks the HTTP contract. The persistence test runs an isolated MongoDB process, independent of your configured database. Its first run downloads a MongoDB binary (about 882 MB on Windows). Set `MONGOMS_SYSTEM_BINARY` to an installed mongod executable to reuse it. For a quick suite without MongoDB, run `npm test -- -t "^(?!MongoDB)"`.
 
-Playwright needs installed Google Chrome. It checks real error delivery, filtering, cleanup and explicit uploads with simulated HTTP responses. The build emits the shared contract, SDK, static demo and Node API.
+Playwright needs installed Google Chrome. The demo tests check browser errors, filtering, cleanup and manual uploads with simulated responses. The dashboard test uses a temporary MongoDB instance and Express server. It checks account creation, projects, ingestion, filtering, key rotation and logout. The build emits the shared contract, SDK, static demo, dashboard and Node API.
 
 ## Architecture
 
 - `packages/browser-sdk` owns browser listeners and typed events. It has no React or runtime dependencies.
 - `packages/shared` defines the strict Zod schema. The SDK imports only its TypeScript type so Zod stays out of the browser bundle.
-- `apps/api` separates Express request handling, MongoDB persistence and process startup. The server maps one configured ingestion key to one project. Database credentials stay on the server.
+- `apps/api` separates account sessions, project authorization, Express ingestion, MongoDB persistence and startup. Database credentials stay on the server.
+- `apps/dashboard` uses React, Tailwind CSS, TanStack Query and Recharts. Vite forwards API traffic to the local Express server.
 - `apps/demo` imports `@bugreplay/browser` from the npm workspace. Vite resolves the source during development so SDK changes need no manual rebuild. React owns the inspector and keeps the latest 50 entries in memory.
 - `docs/ROADMAP.md` tracks milestones.
 
@@ -103,4 +118,4 @@ Only Error objects created by the demo buttons enter its inspector. A WeakSet ch
 
 The demo sends only the selected synthetic event after a click. Messages and stacks can contain sensitive data and source URLs. Use synthetic data only. Cross-origin scripts may omit details. The schema limits structure and size but cannot remove secrets inside strings. MongoDB retains events until an operator deletes them. There is no automatic redaction, retention policy or consent management.
 
-The public key grants write access only. Anyone with it can submit data. Never put credentials in VITE_ variables. Keep this development API on loopback. There is no rate limiting, account access, dashboard, grouping, AI or replay. Next comes authentication, project management and a basic dashboard. See the [roadmap](docs/ROADMAP.md).
+The public key grants write access only. Anyone with it can submit data. Never put credentials in VITE_ variables. Keep this development API on loopback. Login and registration have a local request limit. Public ingestion still lacks rate limits. Grouping, AI and replay remain future work. See the [roadmap](docs/ROADMAP.md).

@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root { font: 15px/1.55 "Segoe UI", system-ui, sans-serif; color: #1b2037; background: #f6f7fb; --border: #dfe2ed; --accent: #5746d9 }
+.brand { display: grid; place-items: center; background: var(--accent); color: white; border-radius: 10px; width: 36px; height: 36px }
+h1,h2,h3 { font-weight: 680; letter-spacing: -.035em; line-height: 1.22 }
+h1,h2 { font-size: 28px }
+h3 { font-size: 18px; margin-bottom: 10px }
+p { color: #636b82; margin: 8px 0 18px; overflow-wrap: anywhere }
+[role=alert] { color: #b12546 }
+button, input, select { background: white; border: 1px solid var(--border); border-radius: 9px; padding: 10px 14px; font-size: 14px; max-width: 100% }
+button, select, summary { cursor: pointer }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600 }
+button:hover, select:hover { border-color: var(--accent) }
+button:disabled { opacity: .6; cursor: wait }
+button svg { width: 17px; height: 17px }
+.primary { background: var(--accent); color: white; border-color: transparent }
+.primary:hover { background: #4031ba }
+.link { color: var(--accent); border: none; margin-top: 8px }
+label { display: block; font-size: 14px; font-weight: 600; margin: 20px 0 }
+input { display: block; width: 100%; margin-top: 6px; font-weight: 400 }
+.auth { display: grid; grid-template-columns: 1fr 1fr; min-height: 100dvh; background: white }
+.auth form { align-self: center; justify-self: center; width: min(82%,380px) }
+.auth form p { margin-bottom: 28px }
+.pitch { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(36px,6vw,100px); color: white; background: radial-gradient(ellipse at 90% 100%,#6856e6,transparent 66%),#19163b; gap: 50px; overflow: hidden }
+.pitch h1 { font-size: clamp(34px,4vw,70px); line-height: 1.09; letter-spacing: -.05em }
+.pitch p { color: #d0d0ec; font-size: 17px; max-width: 420px; margin-top: 24px }
+.pitch > svg { color: #b9b5ff; width: 135%; margin: 0 -17% }
+.eyebrow { color: #b8b3ff; font-size: 12px; font-weight: 700; letter-spacing: .18em; margin-bottom: 20px }
+header { background: white; border-bottom: 1px solid var(--border) }
+nav,.workspace { width: min(1080px,92%); margin: auto }
+nav,.toolbar,summary { display: flex; align-items: center; gap: 12px }
+nav { height: 72px }
+.workspace { padding: 30px 0 60px }
+.toolbar { flex-wrap: wrap; margin-bottom: 22px }
+/* Contain the previous SVG width while ResizeObserver recomputes the chart. */
+.recharts-responsive-container { max-width: 100%; overflow: clip }
+.workspace > .toolbar:first-child select { margin-right: auto; font-weight: 650; min-width: 180px; max-width: min(100%,400px) }
+.panel { background: white; border: 1px solid var(--border); padding: clamp(16px,3vw,28px); border-radius: 16px; margin-bottom: 22px; box-shadow: 0 3px 8px #10184003 }
+.setup { max-width: 500px; margin: 8vh auto }
+.setup h2 { margin-top: 22px }
+.settings label { flex: 1; margin-bottom: 0 }
+.settings form { align-items: end; margin-bottom: 36px }
+pre { font: 13px/1.7 Consolas,monospace; padding: 16px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; color: #e5e6fa; background: #1e2138; margin: 12px 0 20px }
+details { border-top: 1px solid var(--border); overflow-wrap: anywhere }
+summary { padding: 16px 0; color: #616b85; font-size: 14px }
+summary strong { color: #202640 }
+summary:hover strong { color: var(--accent) }
+summary::after { content: '+'; font-size: 20px }
+details[open] summary::after { content: '−' }
+.badge { padding: 3px 10px; border-radius: 7px; color: #5040be; background: #efedff }
+summary span { max-width: 22% }
+@media(max-width: 760px) {
+  .auth { display: block }
+  .pitch { padding: 24px; margin-bottom: 60px }
+  .pitch > svg,.pitch > div:nth-child(2) { display: none }
+  .auth form { margin: auto }
+  .toolbar { gap: 8px }
+  .toolbar h1 { width: 100% }
+  summary { flex-wrap: wrap; gap: 8px }
+  summary > div { flex-basis: 100% !important }
+  summary span { max-width: 45% }
+  summary time { font-size: 12px }
+  button,select { font-size: 13px; padding: 10px }
+}

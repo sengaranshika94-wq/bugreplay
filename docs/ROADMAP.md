@@ -2,7 +2,7 @@
 
 - [x] Phase 1 — Browser SDK, synthetic playground, local inspector, lifecycle tests and Chrome verification.
 - [x] Phase 2 — Versioned schema, write-only Express ingestion, MongoDB persistence and optional synthetic uploads.
-- [ ] Phase 3 — Authentication, projects and dashboard.
+- [x] Phase 3 — Account sessions, owner-scoped projects, key rotation, trends, filters and event details.
 - [ ] Phase 4 — Deterministic fingerprints, grouping and duplicate handling.
 - [ ] Phase 5 — Breadcrumbs, anonymous sessions and safe network context.
 - [ ] Phase 6 — Queues, workers, batching, retries and rate limits.

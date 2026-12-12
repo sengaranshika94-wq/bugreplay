@@ -14,9 +14,12 @@ const schema = new Schema({
 }, { strict: 'throw', versionKey: false })
 
 schema.index({ projectId: 1, 'event.id': 1 }, { unique: true })
+schema.index({ projectId: 1, receivedAt: -1, _id: -1 })
+
+export const eventModel = (db: Connection) => db.model('ReplayEvent', schema)
 
 export async function createStore(db: Connection, projectId: string): Promise<EventStore> {
-  const Event = db.model('ReplayEvent', schema)
+  const Event = eventModel(db)
   // Wait for the unique index before accepting concurrent writes.
   await Event.init()
   return async event => {
