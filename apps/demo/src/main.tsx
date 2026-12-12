@@ -48,6 +48,32 @@ const triggers = [
   },
 ] as const
 
+const publicKey = import.meta.env.DEV && import.meta.env.VITE_BUGREPLAY_KEY
+
+function SendEvent({ event }: { event: ReplayEvent }) {
+  const [status, setStatus] = useState<'ready' | 'sending' | 'saved' | 'failed'>('ready')
+  async function send() {
+    setStatus('sending')
+    try {
+      const response = await fetch('/api/v1/events', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-BugReplay-Key': publicKey },
+        credentials: 'omit',
+        redirect: 'error',
+        signal: AbortSignal.timeout(10000),
+        body: JSON.stringify({ schemaVersion: 1, event }),
+      })
+      const result = await response.json()
+      setStatus(response.ok && result.id === event.id ? 'saved' : 'failed')
+    } catch {
+      setStatus('failed')
+    }
+  }
+  return <button className="send" disabled={status === 'sending' || status === 'saved'} onClick={send}>
+    {{ ready: 'Send to local API', sending: 'Sending…', saved: 'Saved locally', failed: 'Send failed · Retry' }[status]}
+  </button>
+}
+
 function EventRow({ event }: { event: ReplayEvent }) {
   return <details>
     <summary>
@@ -60,6 +86,7 @@ function EventRow({ event }: { event: ReplayEvent }) {
       <b>Timestamp</b> {event.timestamp}<br />
       <b>Environment</b> {event.environment} · {event.release}
       <pre>{event.stack || 'Stack trace unavailable'}</pre>
+      {publicKey && <SendEvent event={event} />}
     </article>
   </details>
 }
@@ -123,7 +150,9 @@ function App() {
               <strong>{active ? 'Waiting for events' : 'SDK stopped'}</strong>
               {active ? 'Trigger an event to see its details here.' : 'Initialize the SDK to start capturing events.'}
             </div>}
-          <footer><Icon name="lock" /> Local only · Last 50 events held in memory</footer>
+          <footer><Icon name="lock" /> {publicKey
+            ? 'Manual upload only · Clear removes browser entries only'
+            : 'Local only · Last 50 events held in memory'}</footer>
         </section>
       </div>
     </main>

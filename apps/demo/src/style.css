@@ -31,6 +31,7 @@ button, summary { background: white; border: none; cursor: pointer; color: inher
 .controls button { border: 1px solid var(--line); border-radius: 9px; width: 100%; margin-top: 13px; padding: 13px; text-align: left }
 .controls button:first-of-type { margin-top: 20px }
 .stop, .start { justify-content: center }
+.send { margin-top: 12px; padding: 9px 14px; color: white; background: var(--blue); border-radius: 7px }
 button:disabled { opacity: .52; cursor: default }
 .controls button:hover:enabled { border-color: var(--blue); box-shadow: 0 2px 8px #345ce318 }
 .trigger > svg, small, footer, h2 button { color: var(--muted) }

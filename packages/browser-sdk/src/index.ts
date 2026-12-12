@@ -1,13 +1,5 @@
-export interface ReplayEvent {
-  id: string
-  timestamp: string
-  type: 'runtime' | 'rejection' | 'manual'
-  errorType: string
-  message: string
-  stack?: string
-  environment: string
-  release: string
-}
+import type { ReplayEvent } from '@bugreplay/shared'
+export type { ReplayEvent } from '@bugreplay/shared'
 
 export interface BugReplayConfig {
   environment: string

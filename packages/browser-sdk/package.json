@@ -2,6 +2,7 @@
   "name": "@bugreplay/browser",
   "version": "0.1.0",
   "private": true,
+  "dependencies": { "@bugreplay/shared": "0.1.0" },
   "type": "module",
   "exports": {
     ".": {
