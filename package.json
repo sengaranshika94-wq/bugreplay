@@ -1,0 +1,22 @@
+{
+  "name": "bugreplay",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @bugreplay/demo",
+    "test": "vitest run packages",
+    "test:browser": "npm run test:browser -w @bugreplay/demo",
+    "typecheck": "npm run typecheck --workspaces",
+    "build": "npm run build -w @bugreplay/browser && npm run build -w @bugreplay/demo"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

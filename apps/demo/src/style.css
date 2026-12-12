@@ -1,0 +1,66 @@
+* { box-sizing: border-box }
+:root {
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #172239;
+  background: #f6f8fc;
+  --line: #dfe5ee;
+  --muted: #606f86;
+  --blue: #345ce3;
+}
+header { background: white; border-bottom: 1px solid var(--line) }
+nav, main { width: min(1080px, 92%); margin: auto }
+nav, h2, button, summary, footer, span, em { display: flex; align-items: center; gap: 10px }
+nav { height: 72px; font-size: 21px; font-weight: 700; letter-spacing: -.7px }
+span { justify-content: center; flex: none; width: 36px; height: 36px; border-radius: 10px }
+.logo, .start { color: white; background: var(--blue) }
+code, time, article { font: 12px/1.8 Consolas, monospace; color: var(--muted); letter-spacing: 0 }
+code, em, h2 button, time, .trigger > svg { margin-left: auto }
+main { padding: 46px 0 }
+h1 { margin: 0; font-size: clamp(30px,4vw,38px); letter-spacing: -1.4px }
+p { margin: 4px 0 32px; color: var(--muted); font-size: 16px }
+.layout, aside { display: grid; gap: 20px }
+.layout { grid-template-columns: minmax(320px, 34%) minmax(0, 1fr) }
+section { background: white; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 3px 8px #14285305 }
+.controls { padding: 22px }
+h2 { margin: 0; font-size: 17px; letter-spacing: -.35px }
+em, output { padding: 3px 10px; font: 600 12px/1.5 "Segoe UI", sans-serif; border-radius: 20px; background: #eff2f7; letter-spacing: 0 }
+em { gap: 7px }
+em::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor }
+.active { color: #087550; background: #e2f8ee }
+button, summary { background: white; border: none; cursor: pointer; color: inherit; font: inherit; font-size: 14px; font-weight: 600 }
+.controls button { border: 1px solid var(--line); border-radius: 9px; width: 100%; margin-top: 13px; padding: 13px; text-align: left }
+.controls button:first-of-type { margin-top: 20px }
+.stop, .start { justify-content: center }
+button:disabled { opacity: .52; cursor: default }
+.controls button:hover:enabled { border-color: var(--blue); box-shadow: 0 2px 8px #345ce318 }
+.trigger > svg, small, footer, h2 button { color: var(--muted) }
+small { display: block; font-size: 12px; font-weight: 400; margin-top: 3px }
+.runtime { color: #d63750; background: #fff0f2 }
+.rejection { color: #8351d8; background: #f3edff }
+.manual, output, .empty span { color: var(--blue); background: #edf3ff }
+.inspector { display: flex; flex-direction: column; min-width: 0; overflow: hidden }
+.inspector h2 { padding: 21px 22px; border-bottom: 1px solid var(--line) }
+.inspector h2 > svg { color: var(--blue) }
+h2 button, footer { font-size: 12px; gap: 6px }
+h2 button:hover:enabled { color: var(--blue) }
+button svg, footer svg { width: 16px }
+span svg { width: 20px }
+.empty { display: grid; place-content: center; justify-items: center; text-align: center; gap: 5px; flex: 1; min-height: 270px; font-size: 14px; color: var(--muted); background: radial-gradient(#dfe5f1 1px, transparent 1px) center / 20px 20px }
+.empty strong { color: #253451; font-size: 18px }
+.empty span { width: 60px; height: 60px; border-radius: 18px; margin-bottom: 14px; box-shadow: 0 0 0 7px #f7f9ff }
+.empty svg { width: 32px; height: 32px }
+footer { border-top: 1px solid var(--line); background: #fafbfe; padding: 13px 20px; margin-top: auto }
+.feed { max-height: 530px; overflow: auto; overflow-wrap: anywhere }
+summary { padding: 17px 20px; font-size: 14px; flex-wrap: wrap }
+summary:hover, details[open] summary { background: #f6f9ff }
+summary::after { content: '⌄'; color: var(--muted) }
+details[open] summary::after { transform: rotate(180deg) }
+details { border-bottom: 1px solid var(--line) }
+article { padding: 16px 20px }
+pre { background: #142039; color: #e3ebff; padding: 16px; border-radius: 8px; white-space: pre-wrap; margin-bottom: 0 }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0,1fr) }
+  main { padding: 24px 0 }
+  .inspector h2 { padding: 16px 12px; gap: 6px; font-size: 15px }
+  code { font-size: 10px }
+}
